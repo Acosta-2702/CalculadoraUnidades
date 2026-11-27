@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conversor de unidades</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Conversor de unidades</h1>
+  <p class="sub">Elija una categoría, las unidades y escriba el valor.</p>
+
+  <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
+
+  <div class="card">
+    <label for="valor">Valor a convertir</label>
+    <input id="valor" type="text" inputmode="decimal" autocomplete="off" value="1">
+    <div class="err" id="err" role="alert"></div>
+
+    <div class="row">
+      <div><label for="origen">De</label><select id="origen"></select></div>
+      <button class="swap" id="swap" type="button" aria-label="Intercambiar unidades">⇄</button>
+      <div><label for="destino">A</label><select id="destino"></select></div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="big" id="res"></div>
+      <div class="small" id="eq"></div>
+    </div>
+  </div>
+</main>
+<div class="autor">Elaborado por: <strong>Jeronimo Acosta</strong></div>
+
+<script src="script.js"></script>
+</body>
+</html>
