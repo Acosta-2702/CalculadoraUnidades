@@ -25,3 +25,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media (max-width:520px){.row{grid-template-columns:1fr}.swap{justify-self:center}}
 
 .autor{position:fixed;right:0;bottom:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--muted);border-top:1px solid var(--line);border-left:1px solid var(--line);border-top-left-radius:10px;font-size:.9rem}
+
+/* Animaciones */
+.logo{display:inline-block;animation:saludo 1.2s ease .3s 1}
+@keyframes saludo{0%,100%{transform:rotate(0)}25%{transform:rotate(-25deg) scale(1.2)}60%{transform:rotate(360deg)}}
+.cats button{transition:transform .15s ease,background-color .2s ease}
+.cats button:hover{transform:translateY(-3px)}
+.cats button:active{transform:scale(.95)}
+.swap{transition:transform .35s ease}
+.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.94);opacity:.4}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

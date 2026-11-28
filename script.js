@@ -15,7 +15,9 @@ var DATOS = {
     ["Metro por hora (m/h)", 1/3600], ["Metro por segundo (m/s)", 1], ["Milla por hora (mi/h)", 0.44704]]}
 };
 
+var ICONOS = { "Longitud": "📏", "Área": "🟦", "Volumen": "🧊", "Masa": "⚖️", "Velocidad": "🚀" };
 var cat = "Longitud";
+var giros = 0;
 var $ = function (id) { return document.getElementById(id); };
 
 function fmt(x) {
@@ -47,7 +49,8 @@ function calcular() {
   }
   $("err").textContent = "";
   var r = v * o[1] / d[1];
-  $("res").textContent = fmt(v) + " " + corto(o[0]) + " = " + fmt(r) + " " + corto(d[0]);
+  $("res").textContent = "✅ " + fmt(v) + " " + corto(o[0]) + " = " + fmt(r) + " " + corto(d[0]);
+  var el = $("res"); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
   $("eq").textContent = "Factor: 1 " + corto(o[0]) + " = " + fmt(o[1] / d[1]) + " " + corto(d[0]);
 }
 
@@ -55,7 +58,7 @@ function pintarCategorias() {
   var c = $("cats"); c.innerHTML = "";
   Object.keys(DATOS).forEach(function (k) {
     var b = document.createElement("button");
-    b.type = "button"; b.textContent = k;
+    b.type = "button"; b.textContent = ICONOS[k] + " " + k;
     b.setAttribute("aria-pressed", k === cat ? "true" : "false");
     b.onclick = function () { cat = k; pintarCategorias(); llenarUnidades(); calcular(); };
     c.appendChild(b);
@@ -67,6 +70,7 @@ $("origen").addEventListener("change", calcular);
 $("destino").addEventListener("change", calcular);
 $("swap").addEventListener("click", function () {
   var t = $("origen").value; $("origen").value = $("destino").value; $("destino").value = t; calcular();
+  giros += 180; $("swap").style.transform = "rotate(" + giros + "deg)";
 });
 
 pintarCategorias(); llenarUnidades(); calcular();

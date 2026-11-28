@@ -8,20 +8,20 @@
 </head>
 <body>
 <main>
-  <h1>Conversor de unidades</h1>
-  <p class="sub">Elija una categoría, las unidades y escriba el valor.</p>
+  <h1><span class="logo">🔄</span> Conversor de unidades</h1>
+  <p class="sub">👇 Elija una categoría, las unidades y escriba el valor.</p>
 
   <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
 
   <div class="card">
-    <label for="valor">Valor a convertir</label>
+    <label for="valor">✏️ Valor a convertir</label>
     <input id="valor" type="text" inputmode="decimal" autocomplete="off" value="1">
     <div class="err" id="err" role="alert"></div>
 
     <div class="row">
-      <div><label for="origen">De</label><select id="origen"></select></div>
+      <div><label for="origen">📤 De</label><select id="origen"></select></div>
       <button class="swap" id="swap" type="button" aria-label="Intercambiar unidades">⇄</button>
-      <div><label for="destino">A</label><select id="destino"></select></div>
+      <div><label for="destino">📥 A</label><select id="destino"></select></div>
     </div>
 
     <div class="result" aria-live="polite">
@@ -30,7 +30,7 @@
     </div>
   </div>
 </main>
-<div class="autor">Elaborado por: <strong>Jeronimo Acosta</strong></div>
+<div class="autor">👨‍💻 Elaborado por: <strong>Jeronimo Acosta</strong></div>
 
 <script src="script.js"></script>
 </body>
